@@ -1,7 +1,6 @@
 ## Logo 
 ## Definitive verbal model 
 
-## Definitive verbal model
 ### Project description
 Jewelry Store is a web application, developed by God's programmers with Laravel 13 and MySQL, for selling luxury watches (such as Rolex, Audemars Piguet and Richard Mille) and fine jewelry made of gold, diamonds and other precious stones. Users can explore a curated catalog, find pieces quickly, and place and pay for orders online. Administrators manage the catalog from an independent admin panel.
 
