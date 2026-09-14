@@ -34,10 +34,5 @@ The application has two independent sections that share one login system:
 - **For the business:** a centralized catalog and stock control, visibility of the best-selling products to guide decisions, and sales records linked to their payments.
 - **For the team:** a clean MVC architecture with defined programming rules, so the application is easy to maintain and extend in future deliverables.
 
-Tres cosas que asumí y conviene confirmar:
-- Nombre de la tienda: puse "Jewelry Store". Si el logo "JM" es de la marca de la tienda, dime qué significa y lo cambio.
-- Pagos: los dejé fuera de pasarelas reales (se registran y verifican dentro de la app), porque el diagrama no tiene nada de pasarela y el backlog solo incluye "process, verify".
-- Actor registrado: lo llamé "Registered user (client)" y no "customer", porque la regla del curso dice usar siempre "user".  
-
 ## Class diagram
 ## Architecture diagram
