@@ -1,8 +1,8 @@
 ## Logo 
-## Definitive verbal model 
+## Definitive verbal model
 
 ### Project description
-Jewelry Store is a web application, developed by God's programmers with Laravel 13 and MySQL, for selling luxury watches (such as Rolex, Audemars Piguet and Richard Mille) and fine jewelry made of gold, diamonds and other precious stones. Users can explore a curated catalog, find pieces quickly, and place and pay for orders online. Administrators manage the catalog from an independent admin panel.
+Jewelry Men is a web application, developed by God's programmers with Laravel 13 and MySQL, for selling luxury watches (such as Rolex, Audemars Piguet and Richard Mille) and fine jewelry made of gold, diamonds and other precious stones. Users can explore a curated catalog, find pieces quickly, and place orders online with a simulated payment. Administrators manage the catalog from an independent admin panel.
 
 ### Scope
 The application has two independent sections that share one login system:
@@ -12,7 +12,7 @@ The application has two independent sections that share one login system:
 - Search products by name or material and filter them by category and price range.
 - See the top 3 best-selling products.
 - Register, log in and log out.
-- Add products to a cart and check out, which creates an order with its items and a payment.
+- Add products to a cart and check out, which creates an order with its items and a simulated payment.
 - Review their own orders (list, detail and cancellation) and download the order invoice as a PDF.
 
 **Admin section (`/admin`)**
@@ -20,13 +20,13 @@ The application has two independent sections that share one login system:
 - Full management (create, list, edit, delete or deactivate) of products and categories.
 
 **Out of scope**
-- Integration with real payment gateways: payments are registered and verified inside the application.
+- Real payments and payment gateways: payments are only simulated and recorded inside the application.
 - Shipping logistics and package tracking.
 - Physical store inventory synchronization and multi-vendor selling.
 
 ### Actors
 - **Visitor:** a guest who browses the catalog, searches, filters and sees the best-selling products, but must register or log in to buy.
-- **Registered user (client):** everything a visitor can do, plus managing a cart, placing and paying orders, reviewing or cancelling their orders, and downloading invoices.
+- **Registered user (client):** everything a visitor can do, plus managing a cart, placing orders with a simulated payment, reviewing or cancelling their orders, and downloading invoices.
 - **Administrator:** a user with the admin role who manages products and categories from the admin panel.
 
 ### Benefits
