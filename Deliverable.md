@@ -43,6 +43,6 @@ The application has two independent sections that share one login system:
 
 ## Architecture diagram
 
-<img width="2030" height="1220" alt="architecture-diagram" src="https://github.com/user-attachments/assets/8c4bd0bd-e639-41a0-95ed-7d55d2d06a88" />
+<img width="1630" height="820" alt="architecture-diagram" src="https://github.com/user-attachments/assets/8c4bd0bd-e639-41a0-95ed-7d55d2d06a88" />
 
 
