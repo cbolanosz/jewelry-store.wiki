@@ -1,5 +1,3 @@
-# Programming Rules
-
 Every pull request must follow these rules. The architect reviews each pull request and will reject or revert any change that breaks them, referring the author to this page and to the [[Programming Style Guide]].
 
 ## Route Rules
