@@ -1,6 +1,6 @@
 ## Logo 
 
-<img width="854" height="854" alt="Pasted image" src="https://github.com/user-attachments/assets/b55ef58e-e73a-47ea-b9d4-94f96a4141c7" />
+<img width="654" height="654" alt="Pasted image" src="https://github.com/user-attachments/assets/b55ef58e-e73a-47ea-b9d4-94f96a4141c7" />
 
 ## Definitive verbal model
 
@@ -43,6 +43,6 @@ The application has two independent sections that share one login system:
 
 ## Architecture diagram
 
-<img width="1430" height="620" alt="architecture-diagram" src="https://github.com/user-attachments/assets/8c4bd0bd-e639-41a0-95ed-7d55d2d06a88" />
+<img width="1630" height="820" alt="architecture-diagram" src="https://github.com/user-attachments/assets/8c4bd0bd-e639-41a0-95ed-7d55d2d06a88" />
 
 
