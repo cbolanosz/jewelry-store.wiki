@@ -1,8 +1,105 @@
-## Controller Rules
-## Model Rules
-## View Rules
+# Programming Rules
+
+Every pull request must follow these rules. The architect reviews each pull request and will reject or revert any change that breaks them, referring the author to this page and to the [[Programming Style Guide]].
+
 ## Route Rules
+- Every route must point to a controller method. Routes never contain business logic, validations, HTML or closures (the only exception is `Auth::routes();`).
+- Use the string-based controller reference in every route:
+  ```php
+  Route::get('/products/{id}', 'App\Http\Controllers\ProductController@show')->name('product.show');
+  ```
+- Admin routes use the `Admin` namespace, the `admin.` name prefix and the admin middleware on each route:
+  ```php
+  Route::get('/admin/products', 'App\Http\Controllers\Admin\AdminProductController@index')->name('admin.product.index')->middleware('admin');
+  ```
+- Route names follow `entity.action` in singular; URLs use plural nouns.
+- Keep `routes/web.php` compact, without unnecessary blank lines.
+
+## Controller Rules
+- Never delete `Controller.php`; every controller extends it.
+- Type every parameter and declare the return type after the signature: `public function show(string $id): View`.
+- Do not use route model binding: receive the id as `string $id` and query the model.
+- Send data to views only through an associative array named `$viewData`, even for a single value. Never use `compact()`.
+  ```php
+  $viewData = [];
+  $viewData['title'] = __('product.title');
+  $viewData['product'] = Product::findOrFail($id);
+
+  return view('product.show')->with('viewData', $viewData);
+  ```
+- Never use `echo`, `dd`, `die` or `var_dump`, and never write HTML in a controller.
+- Controllers query Eloquent models directly. Do not use constructors or injected dependencies.
+- Each method has the same name as the view it returns, and views live in a folder named after the controller: `ProductController@show` → `resources/views/product/show.blade.php`.
+- Use readable variable names and single quotes.
+
+## Validation Rules
+- Never validate inside a controller, and never call `$request->validate()`.
+- Every form is validated with a Form Request in `app/Http/Requests` (e.g. `StoreProductRequest`, `UpdateProductRequest`), received as a typed parameter.
+
+## Model Rules
+- Every model starts with a PHPDoc block listing each column, its type and its relationships:
+  ```php
+  /**
+   * PRODUCT ATTRIBUTES
+   * $this->attributes['id'] - int - contains the product primary key (id)
+   * $this->attributes['name'] - string - contains the product name
+   * $this->attributes['category_id'] - int - contains the associated category id
+   * $this->attributes['created_at'] - timestamp - contains the product creation date
+   * $this->attributes['updated_at'] - timestamp - contains the product update date
+   * $this->category - Category - contains the associated category
+   */
+  ```
+- Every column is accessed only through typed getters and setters using `$this->attributes['column']`. Never access `$model->column` or `$model['column']` outside the model.
+- Provide `getId()` but never `setId()`.
+- Provide `getCreatedAt()` and `getUpdatedAt()`, without setters.
+- Configure `$fillable`. Use `HasFactory` only if the model has a factory in `database/factories`.
+- Each association of the class diagram becomes a relationship method in both models, each with its own getter and setter (e.g. `category()`, `getCategory()`, `setCategory()`).
+- Use eager loading (`with()`) to avoid N+1 queries.
+- Methods follow this order:
+  1. Primitive setters
+  2. Primitive getters (including `getCreatedAt()` and `getUpdatedAt()`)
+  3. Relationship methods and their getters and setters
+  4. Domain methods from the class diagram (e.g. `calculateTotal()`)
+
 ## Database Rules
+- Every database change is made through a migration: one file per table, in chronological order.
+- Table names are plural and column names are `snake_case`.
+- Every table includes `timestamps()`. Foreign keys use `foreignId('category_id')->constrained()`.
+- Migrations only define the `up()` method.
+- Use only Eloquent to access the database. Never write raw SQL or concatenate variables into queries.
+- Test data is created with factories and seeders, and loaded with `php artisan db:seed`.
+
+## View Rules
+- Every view uses the `.blade.php` extension.
+- End-user views extend `layouts.app`; admin views extend `layouts.admin`. Admin and end-user views are never shared.
+- Never open or close PHP tags (`<?php ?>`) in a view; use only Blade directives.
+- Every form includes `@csrf`.
+- Read model data only through getters: `{{ $product->getName() }}`.
+- Every visible text comes from a language file: `{{ __('product.title') }}`. Texts live in `resources/lang/en`.
+- No business logic in views. Do not use `@vite` or NPM; load CSS and JS from a CDN or `public/`.
+- Reuse layouts and partials instead of repeating markup.
+
 ## Naming Rules
+- Everything is written in English: code, routes, `$viewData` keys, language keys, comments, commits and documentation.
+- Variables and attributes use `camelCase`, classes use `PascalCase` and database columns use `snake_case`.
+- Always call the application user `user`, never `customer` or other synonyms.
+
+## Architecture Rules
+- The project follows Laravel's MVC and Active Record pattern: routes → controllers → Eloquent models → Blade views.
+- Do not create service, repository, action or DTO layers, custom interfaces, or constructor dependency injection.
+- Keep one convention for each concern so every team member knows where each piece of code lives.
+- Ask the architect before installing a Composer package or creating a folder that is not part of the standard Laravel structure.
+
 ## General Rules
+- Add the author at the top of every file you create:
+  - PHP, right after `<?php`: `/* Author: Name Lastname */`
+  - Blade, first line: `{{-- Author: Name Lastname --}}`
+- Apply DRY and ETC (Easy To Change).
+- Run Laravel Pint before every commit (see [[Programming Style Guide]]).
+
 ## Git and Pull Request Rules
+- Never push directly to `main`. Create one branch per task (`feature/<task>`) and open a pull request.
+- A pull request is merged only after the architect's review.
+- Make small commits, one per logical change, with English messages in the imperative mood (e.g. `Add Product migration and model`).
+- Reference the issue in every pull request: `Refs #N` for partial work and `Closes #N` for the final one.
+- Move your issue in GitHub Projects when you start and when you finish.
