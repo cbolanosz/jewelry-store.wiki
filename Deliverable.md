@@ -1,4 +1,7 @@
 ## Logo 
+
+<img width="1054" height="1054" alt="Pasted image" src="https://github.com/user-attachments/assets/b55ef58e-e73a-47ea-b9d4-94f96a4141c7" />
+
 ## Definitive verbal model
 
 ### Project description
@@ -35,4 +38,11 @@ The application has two independent sections that share one login system:
 - **For the team:** a clean MVC architecture with defined programming rules, so the application is easy to maintain and extend in future deliverables.
 
 ## Class diagram
+
+<img width="1000" height="1282" alt="class-diagram" src="https://github.com/user-attachments/assets/f8743d6b-60dd-4ae2-aeb5-fdd6b939706f" />
+
 ## Architecture diagram
+
+<img width="1230" height="420" alt="architecture-diagram" src="https://github.com/user-attachments/assets/8c4bd0bd-e639-41a0-95ed-7d55d2d06a88" />
+
+
