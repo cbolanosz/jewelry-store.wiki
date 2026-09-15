@@ -96,8 +96,13 @@ Every pull request must follow these rules. The architect reviews each pull requ
 - Run Laravel Pint before every commit (see [[Programming Style Guide]]).
 
 ## Git and Pull Request Rules
-- Never push directly to `main`. Create one branch per task (`feature/<task>`) and open a pull request.
-- A pull request is merged only after the architect's review.
+- Never push directly to `main`.
+- Each team member works on a personal branch named after their GitHub username in lowercase: `cbolanosz`, `peejhay55`, `diegomesao`. Never commit on another member's branch.
+- Commit with your own GitHub account, or with the email verified on it, so every commit shows its real author.
 - Make small commits, one per logical change, with English messages in the imperative mood (e.g. `Add Product migration and model`).
+- Before opening a pull request, update your branch with `git pull origin main` and run `./vendor/bin/pint --test`.
+- Open a pull request from your branch to `main`. It is merged only after the architect's review; if it breaks the rules, it is rejected and the author is referred to this page and to the [[Programming Style Guide]].
+- If a change that breaks the rules reaches `main`, the architect reverts it with `git revert`. The history of `main` is never rewritten.
+- After your pull request is merged, keep working on your branch and update it with `git pull origin main`.
 - Reference the issue in every pull request: `Refs #N` for partial work and `Closes #N` for the final one.
 - Move your issue in GitHub Projects when you start and when you finish.
