@@ -4,7 +4,7 @@
 Built with **Laravel 13** and **MySQL** by **God's programmers**.
 
 ## Team members
-- Cristian (Architect)
+- Cristian Bolaños (Architect)
 - Pablo José
 - Diego Mesa
 
