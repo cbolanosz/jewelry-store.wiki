@@ -6,7 +6,7 @@ These are the three most important sections of **Jewelry Men**.
 The end-user catalog at `/products`. Visitors search by name or material and filter by category and price range. Every card shows the category, the material and the price.
 
 ## 2. Shopping cart and checkout
-<img width="1080" height="450" alt="jewelry-cart" src="https://github.com/user-attachments/assets/ff0060a8-3bfd-4a0a-8004-b3d60f4556e5" />
+<img width="1080" height="500" alt="jewelry-cart" src="https://github.com/user-attachments/assets/ff0060a8-3bfd-4a0a-8004-b3d60f4556e5" />
 
 The cart at `/cart`, where the user changes quantities, removes pieces and sees the subtotal, the shipping cost and the total before placing the order with a simulated payment.
 
