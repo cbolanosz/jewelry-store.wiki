@@ -12,5 +12,5 @@ Built with **Laravel 13** and **MySQL** by **God's programmers**.
 - [[Deliverable]]
 - [[Programming Style Guide]]
 - [[Programming Rules]]
-- [[Intetesting Functionalities]]
+- [[Interesting-Features]]
 - [[Screen Shots]]
