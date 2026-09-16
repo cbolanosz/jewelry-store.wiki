@@ -11,6 +11,6 @@ The end-user catalog at `/products`. Visitors search by name or material and fil
 The cart at `/cart`, where the user changes quantities, removes pieces and sees the subtotal, the shipping cost and the total before placing the order with a simulated payment.
 
 ## 3. Admin panel
-<img width="1200" height="400" alt="jewelry-admin" src="https://github.com/user-attachments/assets/b958f5a4-3f19-45ba-b4ae-86f4c4643104" />
+<img width="1200" height="500" alt="jewelry-admin" src="https://github.com/user-attachments/assets/b958f5a4-3f19-45ba-b4ae-86f4c4643104" />
 
 The product management screen at `/admin/products`, which only users with the admin role can reach. Administrators create, edit, activate, deactivate and delete products and categories from here.
