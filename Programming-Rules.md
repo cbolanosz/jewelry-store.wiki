@@ -1,17 +1,21 @@
 Every pull request must follow these rules. The architect reviews each pull request and will reject or revert any change that breaks them, referring the author to this page and to the [[Programming Style Guide]].
 
 ## Route Rules
-- Every route must point to a controller method. Routes never contain business logic, validations, HTML or closures (the only exception is `Auth::routes();`).
+- Every route must point to a controller method. Routes never contain business logic, validations or HTML. The only closures allowed are those of `Route::middleware()->group()`, which contain only routes.
 - Use the string-based controller reference in every route:
   ```php
   Route::get('/products/{id}', 'App\Http\Controllers\ProductController@show')->name('product.show');
   ```
-- Admin routes use the `Admin` namespace, the `admin.` name prefix and the admin middleware on each route:
+- `Auth::routes();` is the only route that does not use the string-based format.
+- Routes that share a middleware are declared inside one group:
   ```php
-  Route::get('/admin/products', 'App\Http\Controllers\Admin\AdminProductController@index')->name('admin.product.index')->middleware('admin');
+  Route::middleware('admin')->group(function () {
+      Route::get('/admin/products', 'App\Http\Controllers\Admin\AdminProductController@index')->name('admin.product.index');
+  });
   ```
+- Admin routes use the `Admin` namespace and the `admin.` name prefix.
 - Route names follow `entity.action` in singular; URLs use plural nouns.
-- Keep `routes/web.php` compact, without unnecessary blank lines.
+- Separate `routes/web.php` into sections with a comment and a blank line between them.
 
 ## Controller Rules
 - Never delete `Controller.php`; every controller extends it.
@@ -27,6 +31,7 @@ Every pull request must follow these rules. The architect reviews each pull requ
   ```
 - Never use `echo`, `dd`, `die` or `var_dump`, and never write HTML in a controller.
 - Controllers query Eloquent models directly. Do not use constructors or injected dependencies.
+- A controller method never calls another controller method. Helpers live in `app/Util` as static methods (e.g. `CartUtil::buildOrder()`).
 - Each method has the same name as the view it returns, and views live in a folder named after the controller: `ProductController@show` → `resources/views/product/show.blade.php`.
 - Use readable variable names and single quotes.
 
@@ -58,9 +63,10 @@ Every pull request must follow these rules. The architect reviews each pull requ
   2. Primitive getters (including `getCreatedAt()` and `getUpdatedAt()`)
   3. Relationship methods and their getters and setters
   4. Domain methods from the class diagram (e.g. `calculateTotal()`)
+- Each block starts with its section comment: `// Setters`, `// Getters`, `// Relationships` and `// Domain methods`.
 
 ## Database Rules
-- Every database change is made through a migration: one file per table, in chronological order.
+- Every database change is made through a migration, in chronological order, and each migration changes only one table.
 - Table names are plural and column names are `snake_case`.
 - Every table includes `timestamps()`. Foreign keys use `foreignId('category_id')->constrained()`.
 - Migrations only define the `up()` method.
@@ -76,15 +82,30 @@ Every pull request must follow these rules. The architect reviews each pull requ
 - Every visible text comes from a language file: `{{ __('product.title') }}`. Texts live in `resources/lang/en`.
 - No business logic in views. Do not use `@vite` or NPM; load CSS and JS from a CDN or `public/`.
 - Reuse layouts and partials instead of repeating markup.
+- Indent Blade files with 4 spaces, and close every directive at the same indentation level where it was opened.
+- Write one Blade directive per line, with one space before its parentheses: `@if ($product->getStock() > 0)`.
+- Leave one space inside echo braces: `{{ $product->getName() }}`.
+- Use double quotes for HTML attributes and Bootstrap classes instead of inline `style` attributes.
 
 ## Naming Rules
 - Everything is written in English: code, routes, `$viewData` keys, language keys, comments, commits and documentation.
 - Variables and attributes use `camelCase`, classes use `PascalCase` and database columns use `snake_case`.
 - Always call the application user `user`, never `customer` or other synonyms.
 
+| Element | Format | Example |
+|---|---|---|
+| Classes and their files | PascalCase | `AdminProductController.php` |
+| Methods and variables | camelCase | `getCreatedAt()`, `$viewData` |
+| Database tables and columns | snake_case | `order_items`, `unit_price` |
+| Language keys | snake_case | `__('product.add_to_cart')` |
+| Route names | entity.action | `admin.product.index` |
+| View folders | lowercase, singular | `resources/views/product/` |
+| View files | same name as the controller method | `show.blade.php` |
+
 ## Architecture Rules
 - The project follows Laravel's MVC and Active Record pattern: routes → controllers → Eloquent models → Blade views.
 - Do not create service, repository, action or DTO layers, custom interfaces, or constructor dependency injection.
+- `app/Util` is the only additional folder for helpers: static methods only, without constructors.
 - Keep one convention for each concern so every team member knows where each piece of code lives.
 - Ask the architect before installing a Composer package or creating a folder that is not part of the standard Laravel structure.
 
@@ -93,11 +114,12 @@ Every pull request must follow these rules. The architect reviews each pull requ
   - PHP, right after `<?php`: `/* Author: Name Lastname */`
   - Blade, first line: `{{-- Author: Name Lastname --}}`
 - Apply DRY and ETC (Easy To Change).
+- Write comments in English and never leave commented-out code.
 - Run Laravel Pint before every commit (see [[Programming Style Guide]]).
 
 ## Git and Pull Request Rules
 - Never push directly to `main`.
-- Each team member works on a personal branch named after their GitHub username in lowercase: `cbolanosz`, `peejhay55`, `diegomesao`. Never commit on another member's branch.
+- Each team member works on a personal branch named after their GitHub username in lowercase: `cbolanosz`, `peejhay55`. Never commit on another member's branch.
 - Commit with your own GitHub account, or with the email verified on it, so every commit shows its real author.
 - Make small commits, one per logical change, with English messages in the imperative mood (e.g. `Add Product migration and model`).
 - Before opening a pull request, update your branch with `git pull origin main` and run `./vendor/bin/pint --test`.
