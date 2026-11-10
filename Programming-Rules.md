@@ -30,7 +30,8 @@ Every pull request must follow these rules. The architect reviews each pull requ
   return view('product.show')->with('viewData', $viewData);
   ```
 - Never use `echo`, `dd`, `die` or `var_dump`, and never write HTML in a controller.
-- Controllers query Eloquent models directly. Do not use constructors or injected dependencies.
+- Controllers query Eloquent models directly. Do not use constructors.
+- The only injected dependencies are Form Requests and the interfaces of `app/Contracts`, received as typed method parameters (e.g. `download(SalesReportGenerator $reportGenerator, string $format)`).
 - A controller method never calls another controller method. Helpers live in `app/Util` as static methods (e.g. `CartUtil::buildOrder()`).
 - Each method has the same name as the view it returns, and views live in a folder named after the controller: `ProductController@show` → `resources/views/product/show.blade.php`.
 - Use readable variable names and single quotes.
@@ -79,7 +80,7 @@ Every pull request must follow these rules. The architect reviews each pull requ
 - Never open or close PHP tags (`<?php ?>`) in a view; use only Blade directives.
 - Every form includes `@csrf`.
 - Read model data only through getters: `{{ $product->getName() }}`.
-- Every visible text comes from a language file: `{{ __('product.title') }}`. Texts live in `resources/lang/en`.
+- Every visible text comes from a language file: `{{ __('product.title') }}`. Texts live in `resources/lang/en` and `resources/lang/es`, and both folders have the same files and keys.
 - No business logic in views. Do not use `@vite` or NPM; load CSS and JS from a CDN or `public/`.
 - Reuse layouts and partials instead of repeating markup.
 - Indent Blade files with 4 spaces, and close every directive at the same indentation level where it was opened.
@@ -104,8 +105,11 @@ Every pull request must follow these rules. The architect reviews each pull requ
 
 ## Architecture Rules
 - The project follows Laravel's MVC and Active Record pattern: routes → controllers → Eloquent models → Blade views.
-- Do not create service, repository, action or DTO layers, custom interfaces, or constructor dependency injection.
-- `app/Util` is the only additional folder for helpers: static methods only, without constructors.
+- Do not create service, repository, action or DTO layers, or constructor dependency injection.
+- `app/Util` holds the helpers: static methods only, without constructors (e.g. `CartUtil`, `AlliedProductUtil`, `ExchangeRateUtil`).
+- Interfaces are allowed for dependency inversion. The interface lives in `app/Contracts` (e.g. `SalesReportGenerator`), its implementations live in their own folder (e.g. `app/Reports/PdfSalesReportGenerator` and `app/Reports/ExcelSalesReportGenerator`), and the implementation is chosen in `AppServiceProvider`.
+- The JSON web service lives in `routes/api.php`, with controllers in `App\Http\Controllers\Api` and the JSON format defined by an API Resource in `app/Http/Resources` (e.g. `ProductResource`).
+- External service URLs and keys are read from `.env` through `config/services.php`. Keys are never committed.
 - Keep one convention for each concern so every team member knows where each piece of code lives.
 - Ask the architect before installing a Composer package or creating a folder that is not part of the standard Laravel structure.
 

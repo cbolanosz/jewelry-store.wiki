@@ -3,10 +3,14 @@
 
 Built with **Laravel 13** and **MySQL** by **God's programmers**.
 
+## Deployed application
+- Store: http://35.253.2.135/
+- JSON web service (in-stock products): http://35.253.2.135/api/products
+
 ## Team members
-- Cristian Bolaños (Architect)
-- Pablo José
-- Diego Mesa
+- Cristian Bolaños (Architect in Deliverable 1, developer in Deliverable 2)
+- Pablo José Benítez Trujillo (Main architect and usability architect in Deliverable 2)
+- Diego Mesa (Deliverable 1 only)
 
 ## Pages
 - [[Deliverable]]

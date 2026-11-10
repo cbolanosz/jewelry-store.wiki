@@ -6,11 +6,11 @@ End users search the catalog by product name or material and narrow the results 
 
 | Element | File | Line |
 |---|---|---|
-| Search and filter query | `app/Models/Product.php` | 203 |
-| Controller that receives the filters | `app/Http/Controllers/ProductController.php` | 14 |
+| Search and filter query | `app/Models/Product.php` | 208 |
+| Controller that receives the filters | `app/Http/Controllers/ProductController.php` | 15 |
 | Validation of the filters | `app/Http/Requests/ProductSearchRequest.php` | 16 |
 | Search form and results | `resources/views/product/index.blade.php` | 15 |
-| Route | `routes/web.php` | 8 |
+| Route | `routes/web.php` | 9 |
 
 **How to try it:** open `/products`, type `gold` in the search box, pick a category and set a price range.
 
@@ -20,10 +20,10 @@ The home page shows the three products with the most units sold, together with t
 
 | Element | File | Line |
 |---|---|---|
-| Best sellers query | `app/Models/Product.php` | 233 |
-| Getter for the sold units | `app/Models/Product.php` | 152 |
+| Best sellers query | `app/Models/Product.php` | 238 |
+| Getter for the sold units | `app/Models/Product.php` | 155 |
 | Controller of the home page | `app/Http/Controllers/HomeController.php` | 12 |
-| Best sellers section | `resources/views/home/index.blade.php` | 14 |
+| Best sellers section | `resources/views/home/index.blade.php` | 29 |
 
 **How to try it:** open `/`; the "Best sellers" section appears right below the header.
 
@@ -33,13 +33,13 @@ The cart lives in the session, so a visitor can fill it before logging in. Durin
 
 | Element | File | Line |
 |---|---|---|
-| Add to cart with stock check | `app/Http/Controllers/CartController.php` | 30 |
-| Checkout page | `app/Http/Controllers/CartController.php` | 74 |
-| Order creation, stock update and payment | `app/Http/Controllers/CartController.php` | 90 |
-| Cart totals built with the domain methods | `app/Http/Controllers/CartController.php` | 127 |
-| Simulated payment | `app/Models/Payment.php` | 133 |
-| Payment verification | `app/Models/Payment.php` | 145 |
-| Route | `routes/web.php` | 16 |
+| Add to cart with stock check | `app/Http/Controllers/CartController.php` | 28 |
+| Checkout page | `app/Http/Controllers/CartController.php` | 72 |
+| Order creation, stock update and payment | `app/Http/Controllers/CartController.php` | 88 |
+| Cart totals built with the domain methods | `app/Util/CartUtil.php` | 14 |
+| Simulated payment | `app/Models/Payment.php` | 137 |
+| Payment verification | `app/Models/Payment.php` | 149 |
+| Route | `routes/web.php` | 15 |
 
 **How to try it:** log in as a client, add a product to the cart, open the cart and press "Proceed to checkout".
 
@@ -49,10 +49,10 @@ Every paid order can be downloaded as a PDF invoice with the customer data, the 
 
 | Element | File | Line |
 |---|---|---|
-| Invoice generation | `app/Models/Order.php` | 214 |
-| Check that the order is paid | `app/Models/Order.php` | 207 |
+| Invoice generation | `app/Models/Order.php` | 206 |
+| Check that the order is paid | `app/Models/Order.php` | 199 |
 | Download action | `app/Http/Controllers/OrderController.php` | 46 |
 | Invoice template | `resources/views/order/invoice.blade.php` | 6 |
-| Route | `routes/web.php` | 20 |
+| Route | `routes/web.php` | 30 |
 
 **How to try it:** log in as a client, open a paid order in "My orders" and press "Download invoice (PDF)".

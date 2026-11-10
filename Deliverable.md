@@ -18,9 +18,17 @@ The application has two independent sections that share one login system:
 - Add products to a cart and check out, which creates an order with its items and a simulated payment.
 - Review their own orders (list, detail and cancellation) and download the order invoice as a PDF.
 
+- Switch the interface between English and Spanish.
+- See each product price converted to Colombian pesos with a third-party exchange rate API.
+- Browse the products of an allied store, consumed from its JSON web service.
+
 **Admin section (`/admin`)**
 - Accessible only to users with the admin role.
 - Full management (create, list, edit, delete or deactivate) of products and categories.
+- Download a sales report in PDF or Excel.
+
+**JSON web service (`/api/products`)**
+- Lists the products in stock so other applications can consume them.
 
 **Out of scope**
 - Real payments and payment gateways: payments are only simulated and recorded inside the application.
