@@ -47,7 +47,7 @@ The application has two independent sections that share one login system:
 
 ## Class diagram
 
-<img width="1000" height="1282" alt="class-diagram" src="https://github.com/user-attachments/assets/f8743d6b-60dd-4ae2-aeb5-fdd6b939706f" />
+<img width="max" alt="class-diagram" src="https://github.com/user-attachments/assets/ae788f48-5325-455f-807d-9b439668c004" />
 
 ## Architecture diagram
 
